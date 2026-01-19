@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { PlusCircle, Package, DollarSign, Image as ImageIcon, Type, Tag } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { API_BASE_URL } from '@/lib/api';
 
 const AddItemPage = () => {
     const router = useRouter();
@@ -26,7 +27,7 @@ const AddItemPage = () => {
         setIsLoading(true);
 
         try {
-            const res = await fetch('http://localhost:5000/api/items', {
+            const res = await fetch(`${API_BASE_URL}/api/items`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData),

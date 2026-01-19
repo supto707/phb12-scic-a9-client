@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ShoppingCart, Heart, Share2, ShieldCheck, RefreshCw } from 'lucide-react';
 import { toast } from 'react-hot-toast';
+import { API_BASE_URL } from '@/lib/api';
 
 interface Item {
     id: string;
@@ -25,7 +26,7 @@ const ItemDetailsPage = () => {
     useEffect(() => {
         const fetchItem = async () => {
             try {
-                const res = await fetch(`http://localhost:5000/api/items/${params.id}`);
+                const res = await fetch(`${API_BASE_URL}/api/items/${params.id}`);
                 if (!res.ok) throw new Error("Item not found");
                 const data = await res.json();
                 setItem(data);

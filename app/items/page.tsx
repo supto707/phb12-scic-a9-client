@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ShoppingCart, Search, Filter } from 'lucide-react';
+import { API_BASE_URL } from '@/lib/api';
 
 interface Item {
     id: string;
@@ -23,7 +24,7 @@ const ItemsPage = () => {
     useEffect(() => {
         const fetchItems = async () => {
             try {
-                const res = await fetch('http://localhost:5000/api/items');
+                const res = await fetch(`${API_BASE_URL}/api/items`);
                 const data = await res.json();
                 setItems(data);
             } catch (error) {
